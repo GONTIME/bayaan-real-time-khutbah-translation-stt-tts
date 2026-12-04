@@ -1,0 +1,101 @@
+[project]
+name = "bayaan-server"
+version = "0.1.0"
+description = "BAYAAN backend - real-time sermon translation platform (Phase 0 skeleton)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "sqlalchemy[asyncio]>=2.0",
+    "aiosqlite>=0.20",
+    "python-multipart>=0.0.9",
+    "pypdf>=4.0",
+    # D-0 (Phase 0): imported at module import time, so they must be runtime
+    # dependencies. Previously they lived only in extras, which meant the
+    # documented ``pip install -e .`` produced a backend that crashed on import
+    # (``providers/whisper.py`` -> httpx, ``api/routes/rooms.py`` -> qrcode).
+    "httpx>=0.27",
+    "qrcode>=7.4",
+]
+
+[project.optional-dependencies]
+postgres = ["asyncpg>=0.29"]
+audio = ["sounddevice>=0.4"]
+# Local offline ASR (Phase 1): faster-whisper/CTranslate2. Optional on purpose -
+# a deployment that uses a cloud recognizer must not pay the ~1-3 GB install.
+# R3b: pin PyAV below 19. Measured on 2026-10-31 (Python 3.13, faster-whisper
+# 1.2.1): av 19.0.0/19.0.1/19.0.2 drop the `metadata_errors` kwarg that
+# faster_whisper/audio.py passes, so the model LOADS and every decode fails with
+# "open() got an unexpected keyword argument 'metadata_errors'"; av 18.1.0,
+# 17.1.0 and 16.1.0 decode correctly and av 14.4.0 has no cp313 wheel.
+asr_local = ["faster-whisper>=1.1", "av>=16,<19"]
+tts_edge = ["edge-tts>=7.0"]
+tts_kokoro = ["kokoro-onnx>=0.5"]
+tts_all = ["edge-tts>=7.0", "kokoro-onnx>=0.5"]
+# Kept as aliases for existing install instructions; both are runtime deps now.
+qr = ["qrcode>=7.4"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.27",
+    "asyncpg>=0.29",
+    "qrcode>=7.4",
+    # BUG-LINT-012: static analysis. Two of the bugs found in the 2026-10 audit
+    # (compare_digest on a non-ASCII str, `.get()` on a decoded JSON list) are
+    # exactly what these catch before review.
+    "ruff>=0.6",
+    "mypy>=1.10",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["bayaan_server*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = [
+    "slow: full integration or large-data tests",
+    "integration: tests that boot the app or use WebSockets",
+]
+
+# BUG-LINT-012: a deliberately conservative gate. `ruff format` is NOT adopted
+# (the codebase is hand-formatted); these rules catch real defects - undefined
+# names, unused/duplicate imports, shadowed variables, bugbear traps - without a
+# stylistic rewrite. Run: `python -m ruff check bayaan_server tests`.
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+# E7 (statement-on-one-line) is stylistic; the rest are defect classes.
+select = ["E4", "E9", "F", "B"]
+# FastAPI's dependency-injection idiom puts calls in argument defaults.
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests exercise the safety pipeline on purpose and may shadow names. They also
+# set ``pytestmark`` between import blocks, which E402 flags as noise.
+"tests/*" = ["B011", "B017", "E402"]
+
+[tool.mypy]
+python_version = "3.11"
+# Incremental adoption: the type gate starts on the pure, dependency-light
+# modules and grows outward. A red mypy run on day one is not actionable.
+files = [
+    "bayaan_server/security",
+    "bayaan_server/api/client_ip.py",
+    "bayaan_server/api/ws_auth.py",
+    "bayaan_server/api/middleware.py",
+    "bayaan_server/camera/relay.py",
+    "bayaan_server/domain",
+    "bayaan_server/pipeline/numbers.py",
+    "bayaan_server/providers",
+]
+ignore_missing_imports = true
+warn_unused_ignores = false

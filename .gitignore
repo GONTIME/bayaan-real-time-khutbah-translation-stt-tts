@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+*.db
+*.bak
+*.bak-*
+*.db-shm
+*.db-wal
+*.log
+storage/
+
+# Documentation is tracked. D-0: a blanket ``*.md`` rule used to hide every new
+# Markdown file except three root docs and ``docs/adr/*.md`` - including whole
+# documentation sets and the ``similar_projects/`` analysis - so a doc could be
+# written, referenced in a review, and never actually committed. If a scratch
+# note must stay untracked, ignore that one file by name instead.
+docs/BAYAAN_MASTER_SPEC.md
+docs/AGENT_SYSTEM.md
+docs/COUNCIL_DELIVERABLES.md
+docs/FEATURE_SPECIFICATIONS.md
+docs/MAESTRO_BLUEPRINT.md
+docs/TESTING_STRATEGY.md
+docs/BAYAAN_REAL_RUN_ANALYSIS.md
+docs/bayaan_tts_translation_audit_and_plan.md
+docs/council/
+docs/remediation/
+docs/rules/
+SIMILAR_PROJECTS_ANALYSIS.md
+
+# Analysis inputs are cloned third-party repositories (and one of them ships a
+# leaked credential). They are study material, not part of the product.
+similar_projects/repos/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+.control_panel_state.json
+
+# TLS material (ADR-0026): the LAN certificate is generated per machine and its
+# private key must never leave that machine.
+certs/
+*.key
+
+# Offline Kokoro ONNX TTS weights (downloaded locally into backend/kokoro_voices/)
+backend/kokoro_voices/
+
+# Node (frontend)
+node_modules/
+dist/
+dist-tests/
+
+# AgentTeams working state (not project content)
+.agent-teams/
+
+# Operator-supplied sermon corpus: third-party captions/dubs. Kept locally on
+# purpose - only metrics, hashes and short attributed quotations may be committed.
+docs/Friday_Sermon_1448-04-28/
+
+# Published khutbah package (24 languages + Arabic audio): third-party content.
+# Kept locally for measurement only - commit metrics, hashes and short quotes.
+docs/14480407_PovertyIsNotADisgrace/

@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": "dist-tests",
+    "rootDir": "src",
+    "declaration": false,
+    "sourceMap": false,
+    "noEmitOnError": true,
+    "types": []
+  },
+  // BUG-LINT-012: compile ONLY the pure modules under test. They have no React
+  // or DOM-transport imports, so Node's built-in test runner can execute them.
+  // ADR-0026 adds secureContext.ts: the microphone/secure-origin decision is a
+  // pure function on purpose, so it is testable without a browser.
+  // ADR-0027 adds ingestPolicy.ts: one backoff/close-code policy for EVERY live
+  // audio transport, so an ASR option change cannot silently alter recovery.
+  "include": [
+    "src/transcriptDelivery.ts",
+    "src/wsAuth.ts",
+    "src/captionState.ts",
+    "src/secureContext.ts",
+    "src/ingestPolicy.ts",
+    "src/pcmBuffer.ts",
+    "src/liveFeed.ts",
+    "src/auth.ts",
+    "src/audio.ts",
+    "src/camera.ts"
+  ]
+}
