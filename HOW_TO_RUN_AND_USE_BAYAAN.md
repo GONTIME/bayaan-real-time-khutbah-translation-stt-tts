@@ -40,7 +40,7 @@ What you will be able to do after this guide:
 - [ ] **Python 3.11 or newer** installed. Check like this.
 - [ ] **Node.js 18 or newer** installed (only needed for the website part). Check like this.
 - [ ] **Google Chrome or Microsoft Edge** browser.
-- [ ] The BAYAAN folder on your PC. In this guide it is: `D:\BAYAAN-Real-time-khutbah-transaltion-STT-TTS`
+- [ ] The BAYAAN folder on your PC. In this guide it is: `D:\bayaan-real-time-khutbah-translation-stt-tts`
 - [ ] Internet for the one-time installations. After that, the demo works offline.
 
 ### 1a. Check if Python is installed (30 seconds)
@@ -73,7 +73,7 @@ If missing: go to `https://nodejs.org/`, download the LTS version, install it, c
 
 ### 1c. Understand the folder layout (look once, no typing)
 
-Open **File Explorer** and go to your BAYAAN folder, e.g. `D:\BAYAAN-Real-time-khutbah-transaltion-STT-TTS`. You will see:
+Open **File Explorer** and go to your BAYAAN folder, e.g. `D:\bayaan-real-time-khutbah-translation-stt-tts`. You will see:
 
 | Folder / File | What it is (simple) |
 |---|---|
@@ -93,7 +93,7 @@ You only do this section the very first time on a new PC. Afterwards, skip to Se
 
 ### Step 1 — Open PowerShell inside the BAYAAN folder (the easy way)
 
-1. Open **File Explorer** to `D:\BAYAAN-Real-time-khutbah-transaltion-STT-TTS`.
+1. Open **File Explorer** to `D:\bayaan-real-time-khutbah-translation-stt-tts`.
 2. Click the **address bar** at the top (where the folder path shows), type `powershell`, press **Enter**.
 3. A blue window opens, already "standing" inside the BAYAAN folder. ✅ Leave it open — you will use it for everything.
 
@@ -102,7 +102,7 @@ You only do this section the very first time on a new PC. Afterwards, skip to Se
 Copy-paste these **one line at a time** (wait for each to finish before the next):
 
 ```powershell
-cd "D:\BAYAAN-Real-time-khutbah-transaltion-STT-TTS\backend"
+cd "D:\bayaan-real-time-khutbah-translation-stt-tts\backend"
 ```
 
 What this does: moves ("cd" = change directory) into the `backend` folder. Like double-clicking into it, but for commands.
@@ -145,7 +145,7 @@ What this does: runs the self-tests (the backend checking itself). What you want
 Still in the same blue window (with `(.venv)` showing), run:
 
 ```powershell
-cd "D:\BAYAAN-Real-time-khutbah-transaltion-STT-TTS\frontend"
+cd "D:\bayaan-real-time-khutbah-translation-stt-tts\frontend"
 npm install --legacy-peer-deps
 ```
 
@@ -187,11 +187,11 @@ Think of it like turning on two machines: the kitchen (backend) and the serving 
 
 ### Window A — Start the backend
 
-1. Open a PowerShell inside `D:\BAYAAN-Real-time-khutbah-transaltion-STT-TTS` (File Explorer address bar trick from Section 2).
+1. Open a PowerShell inside `D:\bayaan-real-time-khutbah-translation-stt-tts` (File Explorer address bar trick from Section 2).
 2. Run these two lines:
 
 ```powershell
-cd "D:\BAYAAN-Real-time-khutbah-transaltion-STT-TTS\backend"
+cd "D:\bayaan-real-time-khutbah-translation-stt-tts\backend"
 .\venv\Scripts\Activate.ps1
 ```
 
@@ -218,7 +218,7 @@ python -m uvicorn bayaan_server.api.app:create_app --factory --host 127.0.0.1 --
 2. Run:
 
 ```powershell
-cd "D:\BAYAAN-Real-time-khutbah-transaltion-STT-TTS\frontend"
+cd "D:\bayaan-real-time-khutbah-translation-stt-tts\frontend"
 npm run dev
 ```
 
@@ -660,7 +660,7 @@ The store ships **empty**. Seeding it is a one-time job, done once in the
 PowerShell window (Window A, or the Control Panel's terminal):
 
 ```powershell
-cd "D:\BAYAAN-Real-time-khutbah-transaltion-STT-TTS\backend"
+cd "D:\bayaan-real-time-khutbah-translation-stt-tts\backend"
 python -m tools.load_quran_tanzil --root .. --dry-run   # check the files, no writes
 python -m tools.load_quran_tanzil --root ..             # load (NOT reachable live yet)
 python -m tools.load_quran_tanzil --root .. --approve    # load + reachable live
