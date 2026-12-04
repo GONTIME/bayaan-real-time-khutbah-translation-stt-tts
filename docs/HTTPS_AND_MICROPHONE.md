@@ -12,7 +12,7 @@ You do this **once per PC** (generate the certificate) and **once per device** (
 ## 1. Generate the certificate (on the PC that runs Bayaan)
 
 ```powershell
-cd "D:\GENERAL AI\Trans_Sys\backend"
+cd "D:\bayaan-real-time-khutbah-translation-stt-tts\backend"
 .venv\Scripts\python.exe tools\make_dev_cert.py
 ```
 
